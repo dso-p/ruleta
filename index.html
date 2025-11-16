@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ruleta Predeterminada</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      margin: 0;
+      background: #f3f3f3;
+    }
+    #ruleta {
+      width: 250px;
+      height: 250px;
+      border: 8px solid #007bff;
+      border-radius: 50%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: 48px;
+      background: white;
+      margin-bottom: 20px;
+    }
+    button {
+      padding: 12px 28px;
+      background: #007bff;
+      color: white;
+      border: none;
+      border-radius: 10px;
+      font-size: 18px;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #005fcc;
+    }
+    #resultado {
+      margin-top: 20px;
+      font-size: 32px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <div id="ruleta">🎯</div>
+  <button onclick="girar()">Girar</button>
+  <div id="resultado"></div>
+
+  <script>
+    const resultados = [10, 37, 56, 34];
+    let index = 0;
+    let girando = false;
+
+    function girar() {
+      if (girando) return;
+      girando = true;
+
+      const ruleta = document.getElementById("ruleta");
+      const resultBox = document.getElementById("resultado");
+
+      ruleta.style.transition = "transform 2.5s ease-in-out";
+      ruleta.style.transform = "rotate(1440deg)";
+
+      const numero = resultados[index];
+      const nuevoIndex = (index + 1) % resultados.length;
+
+      setTimeout(() => {
+        resultBox.textContent = "Resultado: " + numero;
+        ruleta.style.transition = "none";
+        ruleta.style.transform = "rotate(0deg)";
+        index = nuevoIndex;
+        girando = false;
+      }, 2500);
+    }
+  </script>
+</body>
+</html>
